@@ -29,7 +29,7 @@ The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every chann
   <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/side-small.svg#still">
   <source media="(max-width: 800px)" srcset="assets/side-small.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/side.svg#still">
-  <img src="assets/side.svg" width="100%" alt="Two manga side stories. Seizure alert system: a muscle sensor trace turns violent and a phone buzzes with an alert. Tennis analysis: two players rally while detection boxes follow the players and the ball, mirrored on a mini court.">
+  <img src="assets/side.svg" width="100%" alt="Two manga side stories. Seizure alert system: at 2:14 in the morning everyone is asleep, but the muscle sensor is not. The trace turns violent, the data runs from an ESP32 through MQTT to an LSTM model, and every caregiver gets the alert, with where to go and what to do. In the morning light someone sits by the bed: somebody came. Tennis analysis: a serve too fast for your eyes, but not for the model. It locks on to the players, the ball and the court, and draws every step and shot on a mini court with a speed board. Smash! Game, set, data.">
 </picture></p>
 
 - **[Seizure alert system](https://github.com/Kariimu/Epilepsy-Seizure-Detection-and-Notification-System)**: muscle sensors and an ESP32 stream data over MQTT to an LSTM model behind a Flask API. A Flutter app alerts the family and caregivers. 95% accuracy.
