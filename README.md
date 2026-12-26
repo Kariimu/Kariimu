@@ -79,7 +79,7 @@ I define how each part should work, the Sellenvo team builds it, and I test it u
   <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/end-small.svg#still">
   <source media="(max-width: 800px)" srcset="assets/end-small.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/end.svg#still">
-  <img src="assets/end.svg" width="100%" alt="The last scene. The hero sits on a rooftop, seen from behind, scarf in the wind, and watches the sun set over a city of minarets and pyramids. The stores are live, the stock is in sync. Night falls: the end? Then a beam lights the sky with the sign of a little shop. Somebody needs a store! His eyes: then it is not the end. He leaps off the roof across the sign, pen drawn like a sword. To be continued.">
+  <img src="assets/end.svg" width="100%" alt="The last scene. The hero sits on a rooftop, seen from behind, scarf in the wind, and watches the sun set over a city of minarets and pyramids. The stores are live, and from listing to shipping, the warehouse runs as one. Night falls: the end? Then a beam lights the sky with the sign of a little shop. Somebody needs a store! His eyes: then it is not the end. He leaps off the roof across the sign, pen drawn like a sword. To be continued.">
 </picture></p>
 
 Have a store that needs a spec, a build, or both? Find me on [LinkedIn](https://linkedin.com/in/karim-ehab-29b463202).

@@ -203,11 +203,11 @@ def continued(p, x, y, size):
     return g(d + text('TO BE CONTINUED', x + 14, y - size * .06, size, 'hit', 'start', SPOT, .12, 1), nudge)
 
 
-DESC = ('The last scene. The hero sits on a rooftop, seen from behind, scarf in the wind, and watches the sun set over a city of minarets and pyramids. The stores are live, the stock is in sync. Night falls: the end? '
+DESC = ('The last scene. The hero sits on a rooftop, seen from behind, scarf in the wind, and watches the sun set over a city of minarets and pyramids. The stores are live, and from listing to shipping, the warehouse runs as one. Night falls: the end? '
         'Then a beam lights the sky with the sign of a little shop. Somebody needs a store! His eyes: then it is not the end. He leaps off the roof across the sign, pen drawn like a sword. To be continued.')
 
 if __name__ == '__main__':
-    WORDS = [(.4, NIGHT, 'THE STORES ARE LIVE.\nTHE STOCK IS IN SYNC.', INK, PAPER), (END, CALL, 'THE END...?', PAPER, INK), (CALL + .9, LOOK, 'SOMEBODY OUT THERE\nNEEDS A STORE!', INK, SPOT)]
+    WORDS = [(.4, NIGHT, 'THE STORES ARE LIVE.\nFROM LISTING TO SHIPPING,\nTHE WAREHOUSE RUNS AS ONE.', INK, PAPER), (END, CALL, 'THE END...?', PAPER, INK), (CALL + .9, LOOK, 'SOMEBODY OUT THERE\nNEEDS A STORE!', INK, SPOT)]
     ar = lambda p, x, y, z: g(text(arabic('يتبع'), x, y, z, 'ar', fill=PAPER, edge=18, edgec=INK), p.loop(3, [(0, 'transform:rotate(-3deg)'), (.5, 'transform:rotate(3deg)'), (1, 'transform:rotate(-3deg)')], (x, y - 20)))
     p = Page(1000, 440, DESC, T, 1)
     scene(p, 1000, 440, (430, 200, 118), (770, 176, .74), ((510, 128, 84), (300, 372)), WORDS, ((660, 200), 1.12, (228, 210)), (520, 206, 172), 1.06, continued(p, 60, 412, 46), ar(p, 150, 118, 96))
