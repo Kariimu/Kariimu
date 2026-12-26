@@ -2,7 +2,7 @@
   <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/cover-small.svg#still">
   <source media="(max-width: 800px)" srcset="assets/cover-small.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover.svg#still">
-  <img src="assets/cover.svg" width="100%" alt="A manga page that reads right to left. Cover: Karim Ehab, technical product manager and Salla and Zid theme developer, drawn as one person split into two: glasses and tie on one side, headphones and hoodie on the other. Panel one: a pen fills in a spec. Panel two: he asks, so who builds this? Panel three: also me. Panel four: the store goes live.">
+  <img src="assets/cover.svg" width="100%" alt="A manga page that reads right to left. Cover: Karim Ehab, technical product manager and Salla and Zid theme developer, drawn as one person split into two: suit and tie on one side, headphones and hoodie on the other. Panel one: a pen fills in a spec. Panel two: he asks, so who builds this? Panel three: also me. Panel four: the store goes live.">
 </picture></p>
 
 I'm Karim, from Egypt. I write the spec for an online store, then I build it myself, from the first requirement to the live site, with no handoff in between.

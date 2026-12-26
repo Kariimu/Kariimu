@@ -34,17 +34,15 @@ def sitter(p, x, y, k):
     """Seen from behind, looking at the city."""
     wave = p.loop(1.7, [(0, 'transform:rotate(-4deg) scaleY(1)'), (.5, 'transform:rotate(7deg) scaleY(1.12)'), (1, 'transform:rotate(-4deg) scaleY(1)')], (30, 128))
     tail = p.loop(2.3, [(0, 'transform:rotate(3deg)'), (.5, 'transform:rotate(-9deg) scaleY(1.1)'), (1, 'transform:rotate(3deg)')], (30, 134))
-    hair = p.loop(2.9, [(0, 'transform:skewX(0deg)'), (.5, 'transform:skewX(-4deg)'), (1, 'transform:skewX(0deg)')], (0, 60))
+    hair = p.loop(2.9, [(0, 'transform:skewX(0deg)'), (.5, 'transform:skewX(-1.2deg)'), (1, 'transform:skewX(0deg)')], (0, 60))
     scarf = (g(shape('M20 118Q100 92 160 126T292 104Q300 122 288 134Q220 160 150 150T24 146z', SPOT, 5), wave)
              + g(shape('M20 126Q90 130 140 168T248 178Q250 196 236 202Q170 206 116 184T18 150z', SPOT, 5), tail))
     back = 'M-50 122C-118 136-172 158-190 206Q-206 290-196 372H196Q206 290 190 206C172 158 118 136 50 122z'
-    arms = ink(([(-176, 220), (-150, 300), (-158, 372)], 4, 'both'), ([(176, 220), (150, 300), (158, 372)], 4, 'both'), ([(-60, 212), (0, 236), (60, 212)], 4, 'both'), ([(0, 240), (4, 300), (-2, 366)], 3, 'both'))
-    skull = shape('M-80-20C-86 40-70 92-46 118Q0 136 46 118C70 92 86 40 80-20C70-100-70-100-80-20z', INK) + shape(spikes([(-60, 84), (-52, 142), (-34, 104), (-14, 150), (2, 106), (22, 148), (36, 102), (54, 138), (62, 80), (0, 40)], .12), INK)
-    lines = (ink(*[([(4, -58), (x * .55, -20 + abs(x) * .1), (x, y)], 2.6, 'in') for x, y in ((-66, 40), (-44, 84), (-20, 100), (6, 92), (28, 102), (48, 80), (68, 36))], fill='#6b6b6b')
-             + ink(([(-84, -66), (-56, -84), (-28, -90)], 8, 'both'), ([(40, -90), (72, -76), (92, -58)], 8, 'both'), ([(-62, -8), (-50, -26), (-36, -36)], 5, 'both'), ([(34, -36), (48, -26), (58, -8)], 5, 'both'), fill=PAPER))
-    cups = ''.join(shape(f'M{s * 74}-6Q{s * 110}-14 {s * 112} 32Q{s * 110} 74 {s * 74} 64z', SPOT, 5) for s in (-1, 1))
-    band = shape('M-94 6C-112-172 112-172 94 6L80 4C94-138-94-138-80 4z', SPOT, 5)
-    return g(shape(back, PAPER, 6) + shape(back, 'url(#t2)') + arms + scarf + g(shape(spikes(CROWN, .13), INK, 5, PAPER) + shape(spikes(CROWN, .13), INK), hair) + skull + lines + band + cups
+    arms = ink(([(-176, 220), (-150, 300), (-158, 372)], 4, 'both'), ([(176, 220), (150, 300), (158, 372)], 4, 'both'), ([(-60, 212), (0, 236), (60, 212)], 4, 'both'), ([(0, 240), (4, 300), (-2, 366)], 3, 'both'), fill=PAPER)
+    nape = [(-62, 28, 22), (62, 28, 22), (-56, 54, 20), (56, 54, 20), (-42, 78, 19), (42, 78, 19), (-20, 90, 19), (20, 90, 19), (0, 92, 19)]
+    fill = [(x, y, 26) for x, y in ((-40, 0), (0, 0), (40, 0), (-30, 40), (0, 44), (30, 40), (-56, -30), (56, -30), (0, -34), (0, 72))]
+    skull = shape('M-48 70L-52 150H52L48 70z', PAPER, 4) + shape('M-48 70L-50 116H50L48 70z', 'url(#t3)') + curls(crown() + nape + fill, edge=4, seed=9, marks=3)
+    return g(shape(back, INK, 10, PAPER) + shape(back, INK) + arms + scarf + g(skull, hair) + headphones()
              + shape('M-60 116Q0 150 60 116L66 146Q0 184-66 146z', SPOT, 5) + ink(([(-40, 140), (0, 158), (44, 138)], 3, 'both')), at=f'translate({x} {y}) scale({k})')
 
 

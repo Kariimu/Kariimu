@@ -53,13 +53,13 @@ def ask(p, pts, cx, cy, bx, by, t, k=.94):
     bg = shape(poly(pts), PAPER) + shape(poly(pts), 'url(#t1)') + ''.join(rush(cx - 320, cy - 190, 640, 400, 26, s, 90, PAPER, 9) for s in (3,))
     halo = circ(cx, cy - 8, 165 * k, PAPER)
     say = g(bubble(bx, by, 86, 62, (bx + 104, by + 58)) + text('SO...\nWHO BUILDS\nTHIS?', bx, by - 18, 25), p.pop(t + .45, (bx + 80, by + 50)))
-    return bg + halo + g(bust(p, 'pm', 'flat', -2, -1.3), at=f'translate({n(cx)} {n(cy)}) scale({k})') + say
+    return bg + halo + g(bust(p, 'pm', 'flat', 0, -1.3), at=f'translate({n(cx)} {n(cy)}) scale({k})') + say
 
 
 def answer(p, pts, cx, cy, bx, by, t, k=1.0):
     bg = shape(poly(pts), SPOT) + p.boil([focus(cx, cy, 150 * k, 620, 76, s, .024) for s in (21, 22, 23)], .42)
     say = g(shape(burst(bx, by, 92, 62, 15, .2, 5), PAPER, 4) + text('ALSO\nME.', bx, by - 4, 36, slant=.08), p.slam(t + .5, (bx, by), 1.8))
-    return bg + g(g(bust(p, 'dev', 'grin', 7, -2.1), at=f'translate({n(cx)} {n(cy)}) rotate(-5) scale({k})'), p.slam(t + .06, (cx, cy), 1.5, 5)) + say
+    return bg + g(g(bust(p, 'dev', 'grin', 2, -2.1), at=f'translate({n(cx)} {n(cy)}) rotate(-5) scale({k})'), p.slam(t + .06, (cx, cy), 1.5, 5)) + say
 
 
 def store(p, pts, cx, cy, t, k=1.0):
@@ -104,8 +104,8 @@ def small():
     p.add(rect(1, 1, 618, 1098, PAPER, 0, 10))
     p.add(g(cells(p, [[(338, 486), (606, 486), (606, 778), (308, 778)], [(14, 486), (326, 486), (296, 778), (14, 778)],
                       [(332, 790), (606, 790), (606, 1086), (302, 1086)], [(14, 790), (320, 790), (290, 1086), (14, 1086)]],
-                  dict(spec=(456, 676), ask=(206, 666, 104, 560), answer=(438, 962, 520, 850), store=(154, 944))), extra=p.clip('M0 480H620V1100H0z')))
-    p.add(title(p, [(14, 14), (606, 14), (606, 474), (14, 474)], 310, 168, .9, 300, 14, 606, 84))
+                  dict(spec=(456, 676), ask=(212, 648, 104, 556), answer=(438, 962, 520, 850), store=(154, 944))), extra=p.clip('M0 480H620V1100H0z')))
+    p.add(title(p, [(14, 14), (606, 14), (606, 474), (14, 474)], 310, 148, .84, 300, 14, 606, 84))
     p.save('../cover-small.svg')
 
 
@@ -121,7 +121,7 @@ def cells(p, polys, at):
 
 
 DESC = ('A manga page that reads right to left. Cover: Karim Ehab, technical product manager and Salla and Zid theme developer, drawn as one person split into two: '
-        'glasses and tie on one side, headphones and hoodie on the other. Panel one: a pen fills in a spec. Panel two: he asks, so who builds this? '
+        'suit and tie on one side, headphones and hoodie on the other. Panel one: a pen fills in a spec. Panel two: he asks, so who builds this? '
         'Panel three: also me. Panel four: the store goes live.')
 
 if __name__ == '__main__':
