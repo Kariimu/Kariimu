@@ -1,0 +1,68 @@
+<p><picture>
+  <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/cover-small.svg#still">
+  <source media="(max-width: 800px)" srcset="assets/cover-small.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover.svg#still">
+  <img src="assets/cover.svg" width="100%" alt="A manga page that reads right to left. Cover: Karim Ehab, technical product manager and Salla and Zid theme developer, drawn as one person split into two: glasses and tie on one side, headphones and hoodie on the other. Panel one: a pen fills in a spec. Panel two: he asks, so who builds this? Panel three: also me. Panel four: the store goes live.">
+</picture></p>
+
+I'm Karim, from Egypt. I write the spec for an online store, then I build it myself, from the first requirement to the live site, with no handoff in between.
+
+For the last two years I've run the stores and marketplace channels of a Saudi sports-equipment brand. This page reads right to left, like manga and like the stores I build.
+
+- **[Silverback.sa](https://silverback.sa/)**, a custom Zid (Vitrin) theme with its own gallery, a flooring calculator and a build-your-own-bundle page.
+- **[ThePlayroom.sa](https://theplayroom.sa/ar)**, rebuilt in React on Salla's new theme framework, with a custom gallery page.
+
+### Five channels, one stock count
+
+<p><picture>
+  <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/beast-small.svg#still">
+  <source media="(max-width: 800px)" srcset="assets/beast-small.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/beast.svg#still">
+  <img src="assets/beast.svg" width="100%" alt="A manga battle. A five-headed beast labelled Salla, Zid, Noon, Amazon and Trendyol, each head carrying a different stock count for the same product. The hero cuts across with a giant pen, and all five tags show the same number. Sync!">
+</picture></p>
+
+The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every channel has its own idea of how many are left. I work with the [Sellenvo](https://sellenvo.com/) team as product owner to fix that: stock sync, one order flow, shipping, and a warehouse that runs on barcodes. I define how it should work, then I test it.
+
+### Side stories
+
+<p><picture>
+  <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/side-small.svg#still">
+  <source media="(max-width: 800px)" srcset="assets/side-small.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/side.svg#still">
+  <img src="assets/side.svg" width="100%" alt="Two manga side stories. Seizure alert system: a muscle sensor trace turns violent and a phone buzzes with an alert. Tennis analysis: two players rally while detection boxes follow the players and the ball, mirrored on a mini court.">
+</picture></p>
+
+- **[Seizure alert system](https://github.com/Kariimu/Epilepsy-Seizure-Detection-and-Notification-System)**: muscle sensors and an ESP32 stream data over MQTT to an LSTM model behind a Flask API. A Flutter app alerts the family and caregivers. 95% accuracy.
+- **[Tennis analysis](https://github.com/Kariimu/Tennis-Analysis-System)**: a fine-tuned YOLOv8 model follows the players and the ball, a PyTorch network finds the court, and a mini court shows positions and speed.
+
+### The collected volumes
+
+<p><picture>
+  <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/shelf-small.svg#still">
+  <source media="(max-width: 800px)" srcset="assets/shelf-small.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/shelf.svg#still">
+  <img src="assets/shelf.svg" width="100%" alt="A shelf of manga volumes, numbered from right to left, one per skill: SALLA, ZID, REACT, JAVASCRIPT, HTML &amp; CSS, RTL DESIGN, PYTHON, FASTAPI, FLASK, PHP, POSTGRESQL, FIREBASE, TENSORFLOW, PYTORCH, YOLOV8, OPENCV, DOCKER, LINUX, GIT, POWER BI. A black cat sleeps on the shelf.">
+</picture></p>
+
+<details>
+<summary>The full list</summary>
+
+- **E-commerce:** Salla (React themes), Zid (Vitrin themes), Noon, Amazon Seller Central, Trendyol, Sellenvo
+- **Product:** requirements and specs, storefront UX, catalog management, marketplace and ads analytics
+- **Front end:** HTML, CSS, JavaScript, React, responsive and RTL design
+- **Back end:** Python, PHP, FastAPI, Flask, REST APIs, PostgreSQL, Firebase
+- **AI and ML:** TensorFlow, PyTorch, YOLOv8, OpenCV
+- **Tools and data:** Git, Docker, Linux, Power BI, Excel, Google Analytics
+
+</details>
+
+### Next chapter
+
+<p><picture>
+  <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/end-small.svg#still">
+  <source media="(max-width: 800px)" srcset="assets/end-small.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/end.svg#still">
+  <img src="assets/end.svg" width="100%" alt="Last manga panel. The hero sits on a rooftop, seen from behind, scarf in the wind, looking over a city of minarets and pyramids at sunset. To be continued.">
+</picture></p>
+
+Have a store that needs a spec, a build, or both? Find me on [LinkedIn](https://linkedin.com/in/karim-ehab-29b463202).
