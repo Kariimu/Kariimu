@@ -18,7 +18,7 @@ For the last two years I've run the stores and marketplace channels of a Saudi s
   <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/beast-small.svg#still">
   <source media="(max-width: 800px)" srcset="assets/beast-small.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/beast.svg#still">
-  <img src="assets/beast.svg" width="100%" alt="A manga battle. A five-headed beast labelled Salla, Zid, Noon, Amazon and Trendyol, each head carrying a different stock count for the same product. The hero cuts across with a giant pen, and all five tags show the same number. Sync!">
+  <img src="assets/beast.svg" width="100%" alt="A manga battle. A five-headed beast labelled Salla, Zid, Noon, Amazon and Trendyol roars, each head showing a different stock count for the same product. The heads argue, sold out, no, eight, and attack. Close-up of the hero's eyes: enough. Secret technique: single source of truth! Three cuts of a giant pen, and all five tags show the same number. Sync!">
 </picture></p>
 
 The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every channel has its own idea of how many are left. I work with the [Sellenvo](https://sellenvo.com/) team as product owner to fix that: stock sync, one order flow, shipping, and a warehouse that runs on barcodes. I define how it should work, then I test it.

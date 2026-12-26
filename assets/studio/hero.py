@@ -184,6 +184,8 @@ def brows(p, mood):
     if mood == 'doubt':                                       # one eyebrow goes up
         up = p.loop(5, [(0, 'transform:translate(0,0)'), (.3, 'transform:translate(0,0)'), (.36, 'transform:translate(-2px,-22px) rotate(-3deg)'), (.8, 'transform:translate(-2px,-22px) rotate(-3deg)'), (.86, 'transform:translate(0,0)'), (1, 'transform:translate(0,0)')], (680, 390), rest='transform:translate(-2px,-22px) rotate(-3deg)')
         return g(g(a, up), at='translate(0 4)') + g(b, at='translate(-2 8)')
+    if mood == 'fierce':
+        return g(a, at='rotate(11 690 392) translate(4 12)') + g(b, at='rotate(-13 806 404) translate(-4 16)')
     if mood == 'keen':
         return g(a, at='rotate(5 680 390) translate(2 2)') + g(b, at='rotate(-4 830 400) translate(-2 6)')
     return a + b
@@ -253,8 +255,8 @@ def head(p, mode='pm', mood='smile', delay=0):
     shadow = [(520, 270), (590, 250), (690, 262), (770, 262), (850, 310), (852, 346), (812, 316), (760, 296), (700, 312), (640, 288), (596, 296), (606, 340), (570, 380), (550, 440), (520, 470)]
     jaw = ink(([(842, 300), (849, 350), (851, 396), (857, 424), (849, 458), (846, 490), (855, 530), (856, 556), (846, 592)], 10, 'flat'), ([(840, 604), (832, 640), (818, 678)], 9, 'both'))
     hr = share(p, 'hair', hair)
-    mouth_y = 6 if mood == 'doubt' else 0
-    face = (shape(skin, PAPER) + g(shape(blob(shadow), 'url(#h1)'), extra=p.clip(skin)) + jaw + share(p, 'beard', beard) + nose() + mouth({'doubt': 'flat', 'keen': 'grin'}.get(mood, 'smile')) + moustache(mouth_y)
+    mouth_y = 6 if mood in ('doubt', 'fierce') else 0
+    face = (shape(skin, PAPER) + g(shape(blob(shadow), 'url(#h1)'), extra=p.clip(skin)) + jaw + share(p, 'beard', beard) + nose() + mouth({'doubt': 'flat', 'fierce': 'flat', 'keen': 'grin'}.get(mood, 'smile')) + moustache(mouth_y)
             + BLUSH + f1 + f2 + g(a + b, op) + g(a2 + b2, sh) + brows(p, mood))
     return face + hr + (headphones(p) if mode == 'dev' else ear())
 
