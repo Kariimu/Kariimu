@@ -16,11 +16,11 @@ def title(p, pts, cx, cy, k=1.0, name_y=452, left=612, right=986, size=88):
     """Cover art: one person, split down the middle into the two jobs."""
     top, bot = min(y for _, y in pts), max(y for _, y in pts)
     rays = p.boil([focus(cx, cy, 150 * k, 700, 84, s, .02) for s in (2, 9, 5)], .54)
-    zig = [(cx + 34 * k, top - 10), (cx + 8 * k, cy - 46 * k), (cx + 20 * k, cy - 30 * k), (cx - 9 * k, cy + 94 * k), (cx + 6 * k, cy + 110 * k), (cx - 26 * k, bot + 10)]
+    zig = [(cx + 62 * k, top - 10), (cx + 36 * k, cy - 46 * k), (cx + 48 * k, cy - 30 * k), (cx + 24 * k, cy + 94 * k), (cx + 38 * k, cy + 110 * k), (cx + 4 * k, bot + 10)]
     R, L = poly(zig + [(right + 60, bot + 10), (right + 60, top - 10)]), poly(zig + [(left - 60, bot + 10), (left - 60, top - 10)])
     at = f'translate({n(cx)} {n(cy)}) scale({k})'
-    pm = g(shape(R, SPOT) + p.boil([focus(cx, cy, 165 * k, 700, 70, s, .02) for s in (4, 12, 7)], .54) + g(bust(p, 'pm', 'smirk'), at=at), extra=p.clip(R))
-    dev = g(shape(L, PAPER) + rays + g(bust(p, 'dev', 'smirk'), at=at), extra=p.clip(L))
+    pm = g(shape(R, SPOT) + p.boil([focus(cx, cy, 165 * k, 700, 70, s, .02) for s in (4, 12, 7)], .54) + g(bust(p, 'pm', 'smile'), at=at), extra=p.clip(R))
+    dev = g(shape(L, PAPER) + rays + g(bust(p, 'dev', 'smile'), at=at), extra=p.clip(L))
     line = 'M' + 'L'.join(f'{n(x)} {n(y)}' for x, y in zig)
     bolt = ''.join(f'<path d="{line}" fill="none" stroke="{c}" stroke-width="{w}"/>' for c, w in ((INK, 13), (PAPER, 6)))
     y, mid = name_y, (left + right) / 2
@@ -49,17 +49,30 @@ def spec(p, pts, cx, cy, t, k=.84):
     return art
 
 
-def ask(p, pts, cx, cy, bx, by, t, k=.94):
+def ask(p, pts, cx, cy, bx, by, t, k=.84):
     bg = shape(poly(pts), PAPER) + shape(poly(pts), 'url(#t1)') + ''.join(rush(cx - 320, cy - 190, 640, 400, 26, s, 90, PAPER, 9) for s in (3,))
     halo = circ(cx, cy - 8, 165 * k, PAPER)
-    say = g(bubble(bx, by, 86, 62, (bx + 104, by + 58)) + text('SO...\nWHO BUILDS\nTHIS?', bx, by - 18, 25), p.pop(t + .45, (bx + 80, by + 50)))
-    return bg + halo + g(bust(p, 'pm', 'flat', 0, -1.3), at=f'translate({n(cx)} {n(cy)}) scale({k})') + say
+    say = g(bubble(bx, by, 86, 62, (bx + 92, by + 74)) + text('SO...\nWHO BUILDS\nTHIS?', bx, by - 18, 25), p.pop(t + .45, (bx + 80, by + 50)))
+    return bg + halo + g(bust(p, 'pm', 'doubt', -1.3, True), at=f'translate({n(cx)} {n(cy)}) scale({k})') + say
 
 
-def answer(p, pts, cx, cy, bx, by, t, k=1.0):
+def extras(p, cx, cy, k, t):
+    """A glint on the smile, and music leaking out of the headphones."""
+    star = 'M0-26Q3-3 26 0Q3 3 0 26Q-3 3-26 0Q-3-3 0-26z'
+    tx, ty = cx - 64 * k, cy + 84 * k
+    s = 'opacity:{};transform:scale({}) rotate({}deg)'.format
+    glint = g(g(shape(star, PAPER, 3), at=f'translate({n(tx)} {n(ty)})'), p.loop(4.2, [(0, s(0, .1, 0)), (.3, s(0, .1, 0)), (.36, s(1, 1.15, 40)), (.44, s(1, .9, 70)), (.52, s(0, .1, 100)), (1, s(0, .1, 100))], (tx, ty)))
+    out, nx, ny = '', cx + 118 * k, cy + 6 * k
+    m = 'opacity:{};transform:translate({}px,{}px) rotate({}deg)'.format
+    for i, d in enumerate(('M0 0a8 6 0 1 1-1-4V-32L18-37V-9a8 6 0 1 1-4-5V-27L3-24V0z', 'M0 0a8 6 0 1 1-1-4V-32Q12-26 10-12Q7-20 3-20V0z')):
+        out += g(g(shape(d, INK, 2.5, PAPER), at=f'translate({n(nx)} {n(ny)})'), p.loop(3, [(0, m(0, 0, 0, -10)), (.15, m(1, 5, -14, 8)), (.75, m(1, 22, -62, -8)), (1, m(0, 28, -80, 6))], (nx, ny), 'linear', -1.5 * i, m(1, 8 + 12 * i, -18 - 34 * i, 0)))
+    return glint + out
+
+
+def answer(p, pts, cx, cy, bx, by, t, k=.96):
     bg = shape(poly(pts), SPOT) + p.boil([focus(cx, cy, 150 * k, 620, 76, s, .024) for s in (21, 22, 23)], .42)
-    say = g(shape(burst(bx, by, 92, 62, 15, .2, 5), PAPER, 4) + text('ALSO\nME.', bx, by - 4, 36, slant=.08), p.slam(t + .5, (bx, by), 1.8))
-    return bg + g(g(bust(p, 'dev', 'grin', 2, -2.1), at=f'translate({n(cx)} {n(cy)}) rotate(-5) scale({k})'), p.slam(t + .06, (cx, cy), 1.5, 5)) + say
+    say = g(shape(burst(bx, by, 78, 54, 15, .2, 5), PAPER, 4) + text('ALSO\nME.', bx, by - 3, 31, slant=.08), p.slam(t + .5, (bx, by), 1.8))
+    return bg + g(g(bust(p, 'dev', 'keen', -2.1, True), at=f'translate({n(cx)} {n(cy)}) rotate(4) scale({k})') + extras(p, cx, cy, k, t), p.slam(t + .06, (cx, cy), 1.5, 5)) + say
 
 
 def store(p, pts, cx, cy, t, k=1.0):
@@ -94,7 +107,7 @@ def wide():
     p.add(rect(1, 1, 998, 638, PAPER, 0, 10))
     p.add(g(cells(p, [[(388, 14), (656, 14), (629, 306), (354, 306)], [(14, 14), (376, 14), (342, 306), (14, 306)],
                       [(341, 318), (628, 318), (600, 626), (301, 626)], [(14, 318), (329, 318), (289, 626), (14, 626)]],
-                  dict(spec=(494, 204), ask=(244, 172, 100, 82), answer=(438, 492, 552, 372), store=(158, 476))), extra=p.clip('M0 0H662L604 640H0z')))
+                  dict(spec=(494, 204), ask=(264, 186, 98, 80), answer=(446, 498, 566, 362), store=(158, 476))), extra=p.clip('M0 0H662L604 640H0z')))
     p.add(title(p, [(669, 14), (986, 14), (986, 626), (612, 626)], 826, 214, 1.0, 458, 634, 982, 69))
     p.save('../cover.svg')
 
@@ -104,7 +117,7 @@ def small():
     p.add(rect(1, 1, 618, 1098, PAPER, 0, 10))
     p.add(g(cells(p, [[(338, 486), (606, 486), (606, 778), (308, 778)], [(14, 486), (326, 486), (296, 778), (14, 778)],
                       [(332, 790), (606, 790), (606, 1086), (302, 1086)], [(14, 790), (320, 790), (290, 1086), (14, 1086)]],
-                  dict(spec=(456, 676), ask=(212, 648, 104, 556), answer=(438, 962, 520, 850), store=(154, 944))), extra=p.clip('M0 480H620V1100H0z')))
+                  dict(spec=(456, 676), ask=(222, 664, 102, 554), answer=(440, 972, 540, 842), store=(154, 944))), extra=p.clip('M0 480H620V1100H0z')))
     p.add(title(p, [(14, 14), (606, 14), (606, 474), (14, 474)], 310, 148, .84, 300, 14, 606, 84))
     p.save('../cover-small.svg')
 

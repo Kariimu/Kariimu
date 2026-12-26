@@ -7,22 +7,26 @@ HIT = 4.2
 HEADS = [('SALLA', '3', 105, 92), ('ZID', '12', 285, 74), ('NOON', '0', 468, 96), ('AMAZON', '27', 200, 340), ('TRENDYOL', '8', 388, 336)]
 
 
-def fighter():
-    """Mid-lunge towards the left. Mostly silhouette, the way a fast frame is drawn."""
-    limbs = [([(776, 224), (800, 262), (826, 306)], 58, 'flat'), ([(822, 300), (764, 322), (742, 356), (706, 402)], 34, 'flat'), ([(824, 304), (878, 332), (930, 330), (968, 352)], 32, 'flat'),
-             ([(706, 398), (684, 404)], 24, 'flat'), ([(966, 348), (984, 366)], 22, 'flat'), ([(784, 230), (744, 262), (704, 252)], 25, 'flat'), ([(790, 236), (770, 282), (716, 272)], 23, 'flat')]
+def fighter(p):
+    """Mid-lunge towards the left: solid black figure, his own face, a pen the size of a spear."""
+    limbs = [([(776, 224), (800, 262), (826, 306)], 58, 'flat'), ([(822, 300), (764, 322), (742, 356), (712, 392)], 34, 'flat'), ([(824, 304), (878, 332), (930, 330), (962, 346)], 32, 'flat'),
+             ([(784, 230), (744, 262), (712, 254)], 27, 'flat'), ([(790, 236), (770, 282), (722, 274)], 25, 'flat')]
     d = ''.join(stroke(*l) for l in limbs)
     coat = spikes([(800, 214), (870, 226), (980, 196), (930, 246), (1004, 262), (932, 284), (984, 316), (900, 306), (860, 340), (800, 300)], .1)
-    hair = [(794, 160, 31), (764, 160, 14), (768, 144, 16), (784, 130, 17), (804, 127, 17), (823, 138, 17), (833, 156, 16), (832, 176, 14), (820, 192, 12), (752, 168, 9)]
+    flap = p.loop(.9, [(0, 'transform:rotate(-1.5deg) scaleX(1)'), (.5, 'transform:rotate(2.5deg) scaleX(1.05)'), (1, 'transform:rotate(-1.5deg) scaleX(1)')], (800, 260))
     pen = g(PEN, at='translate(600 402) rotate(12) scale(1.62)')
-    head = shape('M744 172C740 196 744 216 760 222C782 226 800 214 804 196L800 160z', PAPER, 3.5) + ink(([(744, 188), (756, 184), (766, 190)], 5, 'both'), ([(744, 178), (756, 174), (768, 182)], 4, 'both'))
-    scarf = shape('M764 214Q790 232 812 208L820 224Q792 250 766 232z', SPOT, 3.5)
-    return (shape(coat, INK, 5, PAPER) + pen + shape(d, INK, 6, PAPER) + shape(d, INK)
-            + ink(([(812, 232), (862, 244), (940, 224)], 3, 'both'), ([(822, 262), (880, 270), (958, 264)], 3, 'both'), ([(786, 250), (804, 284), (818, 300)], 2.6, 'both'), ([(770, 326), (752, 350), (730, 382)], 2.6, 'both'), fill=PAPER)
-            + head + shape('M746 203Q756 197 770 202L784 190H804Q802 214 786 220Q770 226 758 222Q748 216 746 203z', INK) + ink(([(752, 211), (764, 208)], 3.5, 'both'), fill=PAPER)
-            + curls(hair, edge=3, seed=2, marks=1)
-            + shape('M786 184Q804 180 806 198Q804 214 788 212z', SPOT, 3.5) + ink(([(794, 184), (792, 156), (772, 140)], 6, 'flat'), fill=SPOT) + scarf
-            + circ(705, 254, 15, PAPER, 3.5) + circ(715, 272, 14, PAPER, 3.5))
+    shoe = (shape('M-20-14Q-6-20 6-14L12 0Q30 2 34 14V20H-22Z', PAPER, 4) + shape('M-24 16H36V25H-24z', SPOT, 3.5) + ink(([(2, -8), (12, -4)], 3, 'flat'), ([(8, -2), (18, 2)], 3, 'flat'), ([(-18, 2), (-4, 6), (2, 14)], 3, 'both')))
+    feet = g(shoe, at='translate(700 398) scale(-1 1) rotate(-24)') + g(shoe, at='translate(970 352) scale(-1 1) rotate(-64)')
+    fist = shape(blob([(-15, -12), (0, -17), (14, -12), (18, 2), (12, 15), (-4, 17), (-17, 8)]), PAPER, 4) + ink(([(-15, -5), (-4, -6), (2, -2)], 3, 'both'), ([(-16, 2), (-4, 2), (3, 5)], 3, 'both'), ([(-13, 9), (-3, 9), (3, 12)], 3, 'both'), ([(4, -14), (10, -4), (6, 4)], 3, 'both'))
+    cuff = ink(([(724, 240), (730, 268)], 5, 'flat'), ([(734, 262), (738, 288)], 5, 'flat'), fill=SPOT)
+    halo = ''.join(f'<path d="{blob(q)}" fill="{PAPER}" stroke="{PAPER}" stroke-width="56" stroke-linejoin="round"/>' for q in (RIM + EDGE, SKIN))
+    face = g(g(halo + head(p, 'dev', 'keen'), at='translate(-625 -425)'), at='translate(784 146) rotate(-7) scale(-.215 .215)')
+    wave = p.loop(.8, [(0, 'transform:rotate(-3deg)'), (.5, 'transform:rotate(5deg) scaleX(1.06)'), (1, 'transform:rotate(-3deg)')], (812, 220))
+    scarf = (g(shape('M806 214Q850 196 884 212T952 196Q960 208 950 216Q918 236 878 230T808 238z', SPOT, 4) + ink(([(830, 218), (870, 220), (920, 212)], 3, 'both')), wave)
+             + shape('M756 212Q788 236 822 208L828 226Q796 254 760 234z', SPOT, 4) + ink(([(768, 228), (794, 238), (816, 226)], 3, 'both')))
+    return (g(shape(coat, INK, 5, PAPER) + ink(([(830, 238), (880, 246), (950, 224)], 3, 'both'), ([(830, 266), (890, 272), (970, 264)], 3, 'both'), fill=PAPER), flap) + feet + pen + shape(d, INK, 6, PAPER) + shape(d, INK)
+            + ink(([(786, 250), (804, 284), (818, 300)], 2.6, 'both'), ([(770, 326), (752, 350), (730, 378)], 2.6, 'both'), ([(850, 322), (890, 336), (930, 334)], 2.6, 'both'), ([(756, 262), (776, 262), (790, 252)], 2.6, 'both'), fill=PAPER)
+            + cuff + g(fist, at='translate(706 256) rotate(-30)') + g(fist, at='translate(718 278) rotate(-30)') + face + scarf)
 
 
 def monster(p, i, name, num, x, y, t):
@@ -54,7 +58,7 @@ def scene(p, W, H, hero_at, sync_at, cap1, cap2):
     dash = p.track([(0, s(215, -14)), (HIT - .7, s(215, -14)), (HIT - .3, s(236, -22)), (HIT - .05, s(-14, 4)), (HIT + .2, s(0, 0)), (p.T, s(0, 0))])
     air = p.loop(2.6, [(0, s(0, 0)), (.5, s(0, -7)), (1, s(0, 0))])
     trail = g(rush(hx + 620 * hk, hy + 150 * hk, 520 * hk, 260 * hk, 14, 6, 0, INK, 12), p.appear(HIT - .3))
-    man = g(trail + g(g(fighter(), at=f'translate({hx} {hy}) scale({hk})'), air), dash)
+    man = g(trail + g(g(fighter(p), at=f'translate({hx} {hy}) scale({hk})'), air), dash)
     arc = shape('M720 20C420 40 210 200 60 470C260 300 470 170 740 120z', SPOT, 7)
     o = 'opacity:{};transform:scale({})'.format
     cut = g(arc, p.track([(0, o(0, .4)), (HIT - .06, o(0, .4)), (HIT - .05, o(1, .5)), (HIT + .1, o(1, 1)), (HIT + .3, o(1, 1.04)), (HIT + .5, o(0, 1.1)), (p.T, o(0, 1))], rest='opacity:0', origin=(740, 60)))
@@ -72,8 +76,8 @@ DESC = ('A manga battle. A five-headed beast labelled Salla, Zid, Noon, Amazon a
 
 if __name__ == '__main__':
     p = Page(1000, 520, DESC, T, .8)
-    scene(p, 1000, 520, (-8, 40, 1), (800, 128, 100), (972, 34), (972, 458))
+    scene(p, 1000, 520, (-8, 46, 1), (664, 112, 78), (972, 34), (972, 458))
     p.save('../beast.svg')
-    p = Page(620, 860, DESC, T, .8)
-    scene(p, 620, 860, (-392, 384, 1), (166, 622, 88), (592, 500), (592, 798))
+    p = Page(620, 910, DESC, T, .8)
+    scene(p, 620, 910, (-392, 442, 1), (160, 676, 84), (592, 530), (592, 848))
     p.save('../beast-small.svg')

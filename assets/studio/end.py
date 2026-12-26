@@ -30,20 +30,47 @@ def dome(x, floor, r):
     return shape(f'M{x - r} {floor}V{floor - r * .7}Q{x - r * 1.05} {floor - r * 1.9} {x} {floor - r * 2.1}Q{x + r * 1.05} {floor - r * 1.9} {x + r} {floor - r * .7}V{floor}z', INK) + ink(([(x, floor - r * 2), (x, floor - r * 2.5)], 3, 'flat'))
 
 
+def back_of_head():
+    """All curls. The ones facing the sun catch its colour."""
+    rnd = random.Random(31)
+    rim = [(-60, 100), (-82, 62), (-95, 14), (-101, -38), (-92, -90), (-60, -130), (0, -148), (60, -130), (92, -90), (101, -38), (95, 14), (82, 62), (60, 100), (30, 112), (0, 108), (-30, 112)]
+    line = curve(rim, 4, True)
+    clumps, tips, gold = '', [], []
+    for i, (x, y) in enumerate(line[::2]):
+        r = rnd.uniform(8, 12)
+        clumps += circ(x, y, r, INK)
+        l = math.hypot(x, y + 20)
+        c = coil(x + x / l * r * .8, y + (y + 20) / l * r * .8, rnd.uniform(6, 9), rnd.uniform(0, 6.3), 1.05, 3.4)
+        tips.append(c)
+    halo = f'<path d="{poly(line)}" fill="{PAPER}" stroke="{PAPER}" stroke-width="32"/>'
+    dim, lit = [], []
+    big = scatter(rim, 23, 4, (-105, -150, 105, 115))
+    small = [q for q in scatter(rim, 11, 7, (-105, -150, 105, 115)) if all((q[0] - a) ** 2 + (q[1] - b) ** 2 > 230 for a, b in big)]
+    for pts, lo, hi, w in ((big, 8.5, 12.5, 3.3), (small, 3.5, 6, 2.1)):
+        for x, y in pts:
+            sun = -x / 100 + rnd.uniform(-.2, .2)
+            c = coil(x, y, rnd.uniform(lo, hi), math.atan2(y + 20, x) + rnd.uniform(-.8, .8), rnd.uniform(.9, 1.5) if hi > 10 else rnd.uniform(.5, .85), w)
+            (gold if sun > .5 else lit if sun > .05 else dim).append(c)
+    return halo + clumps + shape(poly(line), INK) + ink(*tips) + ink(*dim, fill='#5c5c5c') + ink(*lit, fill='#d9d9d9') + ink(*gold, fill=SPOT)
+
+
 def sitter(p, x, y, k):
     """Seen from behind, looking at the city."""
-    wave = p.loop(1.7, [(0, 'transform:rotate(-4deg) scaleY(1)'), (.5, 'transform:rotate(7deg) scaleY(1.12)'), (1, 'transform:rotate(-4deg) scaleY(1)')], (30, 128))
-    tail = p.loop(2.3, [(0, 'transform:rotate(3deg)'), (.5, 'transform:rotate(-9deg) scaleY(1.1)'), (1, 'transform:rotate(3deg)')], (30, 134))
-    hair = p.loop(2.9, [(0, 'transform:skewX(0deg)'), (.5, 'transform:skewX(-1.2deg)'), (1, 'transform:skewX(0deg)')], (0, 60))
-    scarf = (g(shape('M20 118Q100 92 160 126T292 104Q300 122 288 134Q220 160 150 150T24 146z', SPOT, 5), wave)
-             + g(shape('M20 126Q90 130 140 168T248 178Q250 196 236 202Q170 206 116 184T18 150z', SPOT, 5), tail))
-    back = 'M-50 122C-118 136-172 158-190 206Q-206 290-196 372H196Q206 290 190 206C172 158 118 136 50 122z'
-    arms = ink(([(-176, 220), (-150, 300), (-158, 372)], 4, 'both'), ([(176, 220), (150, 300), (158, 372)], 4, 'both'), ([(-60, 212), (0, 236), (60, 212)], 4, 'both'), ([(0, 240), (4, 300), (-2, 366)], 3, 'both'), fill=PAPER)
-    nape = [(-62, 28, 22), (62, 28, 22), (-56, 54, 20), (56, 54, 20), (-42, 78, 19), (42, 78, 19), (-20, 90, 19), (20, 90, 19), (0, 92, 19)]
-    fill = [(x, y, 26) for x, y in ((-40, 0), (0, 0), (40, 0), (-30, 40), (0, 44), (30, 40), (-56, -30), (56, -30), (0, -34), (0, 72))]
-    skull = shape('M-48 70L-52 150H52L48 70z', PAPER, 4) + shape('M-48 70L-50 116H50L48 70z', 'url(#t3)') + curls(crown() + nape + fill, edge=4, seed=9, marks=3)
-    return g(shape(back, INK, 10, PAPER) + shape(back, INK) + arms + scarf + g(skull, hair) + headphones()
-             + shape('M-60 116Q0 150 60 116L66 146Q0 184-66 146z', SPOT, 5) + ink(([(-40, 140), (0, 158), (44, 138)], 3, 'both')), at=f'translate({x} {y}) scale({k})')
+    wave = p.loop(1.7, [(0, 'transform:rotate(-4deg) scaleY(1)'), (.5, 'transform:rotate(7deg) scaleY(1.12)'), (1, 'transform:rotate(-4deg) scaleY(1)')], (30, 138))
+    tail = p.loop(2.3, [(0, 'transform:rotate(3deg)'), (.5, 'transform:rotate(-9deg) scaleY(1.1)'), (1, 'transform:rotate(3deg)')], (30, 144))
+    breath = p.loop(4.4, [(0, 'transform:translateY(0)'), (.5, 'transform:translateY(-4px)'), (1, 'transform:translateY(0)')])
+    nod = p.loop(4.4, [(0, 'transform:rotate(-1.5deg)'), (.5, 'transform:rotate(2deg)'), (1, 'transform:rotate(-1.5deg)')], (0, 120))
+    scarf = (g(shape('M20 126Q100 96 160 132T292 110Q302 124 290 142Q220 170 150 158T24 156z', SPOT, 5) + ink(([(50, 134), (120, 124), (180, 144)], 3.4, 'both'), ([(200, 146), (250, 138), (284, 126)], 3.4, 'both')), wave)
+             + g(shape('M20 136Q90 138 140 176T248 186Q252 204 236 212Q170 214 116 192T18 160z', SPOT, 5) + ink(([(60, 154), (120, 176), (170, 192)], 3.4, 'both')), tail))
+    back = 'M-54 126C-120 142-176 160-198 212Q-220 300-216 384H216Q220 300 198 212C176 160 120 142 54 126z'
+    seams = ink(([(-182, 226), (-160, 300), (-168, 384)], 4.5, 'both'), ([(182, 226), (160, 300), (168, 384)], 4.5, 'both'), ([(-128, 330), (-104, 344), (-84, 340)], 4, 'both'), ([(118, 318), (98, 336), (76, 334)], 4, 'both'), ([(0, 268), (5, 320), (-2, 380)], 3.4, 'both'), fill=PAPER)
+    glow = ink(([(-60, 134), (-130, 154), (-186, 196), (-206, 270)], 8, 'both'), fill=SPOT)
+    hood = shape('M-84 146Q-104 226-52 254Q0 276 52 254Q104 226 84 146Q0 196-84 146z', INK, 5, PAPER) + ink(([(-66, 186), (-52, 226), (-14, 246)], 4, 'both'), ([(66, 186), (52, 226), (14, 246)], 4, 'both'), ([(-34, 200), (0, 216), (34, 200)], 4, 'both'), fill=PAPER)
+    neck = shape('M-46 76L-52 156H52L46 76z', PAPER, 5) + shape('M-46 76L-49 128H49L46 76z', 'url(#t3)')
+    cups = ''.join(shape(f'M{s * 84}-22H{s * 100}V60H{s * 84}z', INK, 4) + shape(f'M{s * 98}-26Q{s * 124}-24 {s * 125} 18Q{s * 124} 62 {s * 98} 64z', SPOT, 5) + ink(([(s * 112, -8), (s * 116, 18), (s * 112, 44)], 4, 'both')) for s in (-1, 1))
+    band = shape('M-112-20C-122-172 122-172 112-20L96-22C100-142-100-142-96-22z', SPOT, 5) + ink(([(-98, -66), (-66, -112), (-10, -129)], 5, 'both'), fill=PAPER)
+    return g(g(shape(back, INK, 11, PAPER) + shape(back, INK) + seams + glow, breath) + g(neck + share(p, 'back', back_of_head) + cups + band, nod) + g(hood, breath) + scarf
+             + shape('M-64 120Q0 158 64 120L72 154Q0 194-72 154z', SPOT, 5) + ink(([(-46, 146), (0, 166), (48, 146)], 3.6, 'both'), ([(-30, 158), (0, 176), (34, 158)], 3, 'both')), at=f'translate({x} {y}) scale({k})')
 
 
 def scene(p, W, H, sun, man, words):
