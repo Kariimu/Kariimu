@@ -21,7 +21,24 @@ For the last two years I've run the stores and marketplace channels of a Saudi s
   <img src="assets/beast.svg" width="100%" alt="A manga battle. A five-headed beast labelled Salla, Zid, Noon, Amazon and Trendyol roars, each head showing a different stock count for the same product. The heads argue, sold out, no, eight, and attack. Close-up of the hero's eyes: enough. Secret technique: single source of truth! Three cuts of a giant pen, and all five tags show the same number. Sync!">
 </picture></p>
 
-The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every channel has its own idea of how many are left. I work with the [Sellenvo](https://sellenvo.com/) team as product owner to fix that: stock sync, one order flow, shipping, and a warehouse that runs on barcodes. I define how it should work, then I test it.
+The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every channel has its own idea of how many are left. I work with the [Sellenvo](https://sellenvo.com/) team as product owner to fix that: one count, shared by all five.
+
+<p><picture>
+  <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/house-small.svg#still">
+  <source media="(max-width: 800px)" srcset="assets/house-small.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/house.svg#still">
+  <img src="assets/house.svg" width="100%" alt="A manga scene: after the battle, the whole warehouse. Stock sync was only chapter one. Karim draws the plan of a house with six rooms, then one kettlebell goes through all of them, and every station carries his tag: my spec, tested. Listing: write it once, sell it everywhere. Stock: one leaves the shelf, and five channels know. Orders: five inboxes become one queue. Warehouse: three boxes look the same, but the barcode knows. Shipping: packed, labelled, gone. Then he tries to break it, one check fails, and he tests again until all five pass. The whole house lights up, one system: I define it, the team builds it, I test it.">
+</picture></p>
+
+Stock sync was only chapter one. Sellenvo is a full warehouse management system, and I help shape every step a product takes through it:
+
+- **Listing**: write a product once, then sell it on every channel.
+- **Stock**: one count for the shelf, the stores and the marketplaces.
+- **Orders**: every channel's orders in one queue.
+- **Warehouse**: barcodes to find and check the right box.
+- **Shipping**: from packed and labelled to out the door.
+
+I define how each part should work, the Sellenvo team builds it, and I test it until it holds.
 
 ### Side stories
 
