@@ -256,9 +256,9 @@ def head(p, mode='pm', mood='smile', delay=0):
     jaw = ink(([(842, 300), (849, 350), (851, 396), (857, 424), (849, 458), (846, 490), (855, 530), (856, 556), (846, 592)], 10, 'flat'), ([(840, 604), (832, 640), (818, 678)], 9, 'both'))
     hr = share(p, 'hair', hair)
     mouth_y = 6 if mood in ('doubt', 'fierce') else 0
-    face = (shape(skin, PAPER) + g(shape(blob(shadow), 'url(#h1)'), extra=p.clip(skin)) + jaw + share(p, 'beard', beard) + nose() + mouth({'doubt': 'flat', 'fierce': 'flat', 'keen': 'grin'}.get(mood, 'smile')) + moustache(mouth_y)
+    face = (shape(skin, PAPER) + g(shape(blob(shadow), 'url(#h1)'), extra=p.clip(skin)) + jaw + share(p, 'beard', beard) + share(p, 'nose', nose) + mouth({'doubt': 'flat', 'fierce': 'flat', 'keen': 'grin'}.get(mood, 'smile')) + (g(share(p, 'tache', moustache), at=f'translate(0 {mouth_y})') if mouth_y else share(p, 'tache', moustache))
             + BLUSH + f1 + f2 + g(a + b, op) + g(a2 + b2, sh) + brows(p, mood))
-    return face + hr + (headphones(p) if mode == 'dev' else ear())
+    return face + hr + (share(p, 'phones', lambda: headphones(p)) if mode == 'dev' else share(p, 'ear', ear))
 
 
 def bust(p, mode='pm', mood='smile', delay=0, flip=False):
