@@ -109,6 +109,23 @@ def stroke(pts, w=4, taper='both', per=7):
     return poly(a + b[::-1])
 
 
+def solid(limbs, fill=INK, edge=0, edgec=PAPER):
+    """Arms, legs, tails: each limb is (points, radius at the start, radius at the end). One shared outline."""
+    out = ''
+    for grow in ((edge, 0) if edge else (0,)):
+        for pts, r0, r1 in limbs:
+            c = curve(pts, 6)
+            m, a, b = len(c) - 1, [], []
+            for i, (x, y) in enumerate(c):
+                (x0, y0), (x1, y1) = c[max(i - 1, 0)], c[min(i + 1, m)]
+                l = math.hypot(x1 - x0, y1 - y0) or 1
+                r = r0 + (r1 - r0) * i / m + grow
+                a.append((x - (y1 - y0) / l * r, y + (x1 - x0) / l * r))
+                b.append((x + (y1 - y0) / l * r, y - (x1 - x0) / l * r))
+            out += f'<path d="{poly(a + b[::-1])}" fill="{edgec if grow else fill}"/>' + circ(*c[0], r0 + grow, edgec if grow else fill) + circ(*c[-1], r1 + grow, edgec if grow else fill)
+    return out
+
+
 def ink(*lines, fill=INK):
     """Each line is (points, width, taper)."""
     return f'<path fill="{fill}" d="{"".join(stroke(*l) for l in lines)}"/>'

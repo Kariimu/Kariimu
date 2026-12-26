@@ -41,7 +41,7 @@ The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every chann
   <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/shelf-small.svg#still">
   <source media="(max-width: 800px)" srcset="assets/shelf-small.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/shelf.svg#still">
-  <img src="assets/shelf.svg" width="100%" alt="A shelf of manga volumes, numbered from right to left, one per skill: SALLA, ZID, REACT, JAVASCRIPT, HTML &amp; CSS, RTL DESIGN, PYTHON, FASTAPI, FLASK, PHP, POSTGRESQL, FIREBASE, TENSORFLOW, PYTORCH, YOLOV8, OPENCV, DOCKER, LINUX, GIT, POWER BI. A black cat sleeps on the shelf.">
+  <img src="assets/shelf.svg" width="100%" alt="A shelf of twenty manga volumes, numbered from right to left, one per skill, in four story arcs. The storefront arc: SALLA, ZID, REACT, JAVASCRIPT, HTML &amp; CSS, RTL DESIGN. The back-end arc: PYTHON, FASTAPI, FLASK, PHP, POSTGRESQL, FIREBASE. The A.I. arc: TENSORFLOW, PYTORCH, YOLOV8, OPENCV. The tools arc: DOCKER, LINUX, GIT, POWER BI. A mouse pointer opens them one by one, until the cat asleep on the shelf wakes up and pounces. Crash! Every book goes back in order, and volume 21 is still being written.">
 </picture></p>
 
 <details>
@@ -62,7 +62,7 @@ The same product sells on Zid, Salla, Noon, Amazon and Trendyol, and every chann
   <source media="(max-width: 800px) and (prefers-reduced-motion: reduce)" srcset="assets/end-small.svg#still">
   <source media="(max-width: 800px)" srcset="assets/end-small.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/end.svg#still">
-  <img src="assets/end.svg" width="100%" alt="Last manga panel. The hero sits on a rooftop, seen from behind, scarf in the wind, looking over a city of minarets and pyramids at sunset. To be continued.">
+  <img src="assets/end.svg" width="100%" alt="The last scene. The hero sits on a rooftop, seen from behind, scarf in the wind, and watches the sun set over a city of minarets and pyramids. The stores are live, the stock is in sync. Night falls: the end? Then a beam lights the sky with the sign of a little shop. Somebody needs a store! His eyes: then it is not the end. He leaps off the roof across the sign, pen drawn like a sword. To be continued.">
 </picture></p>
 
 Have a store that needs a spec, a build, or both? Find me on [LinkedIn](https://linkedin.com/in/karim-ehab-29b463202).
